@@ -3,6 +3,7 @@
  * SPDX-FileComment: implementation of XML-configurable GUI support.
  * SPDX-FileCopyrightText: 2002 David Megginson
  * SPDX-License-Identifier: GPL-2.0-or-later
+ * SPDX-FileCopyrightText: 2002 David Megginson
  */
 
 /**
@@ -41,6 +42,7 @@
 #include "CanvasWidget.hxx"
 #include "FGNasalMenuBar.hxx"
 #include "FGPUICompatDialog.hxx"
+#include "ItemModel.hxx"
 #include "PUICompatObject.hxx"
 
 #include "FGColor.hxx"
@@ -265,6 +267,7 @@ void NewGUI::postinit()
     PUICompatObject::setupGhost(compatModule);
     CanvasWidget::setupGhost(compatModule);
     FGNasalMenuBar::setupGhosts(compatModule);
+    ItemModel::setupGhosts(guiModule);
 
     if (_menubar) {
         _menubar->postinit();
